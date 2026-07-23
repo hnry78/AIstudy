@@ -4,7 +4,7 @@
 ## This code is licensed under the MIT License.
 ## See the LICENSE file in the repository for the full license text.
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableBranch
@@ -13,9 +13,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 ## --- Configuration ---
-## Ensure your API key environment variable is set (e.g., GOOGLE_API_KEY)
+## Reads model, api_key, base_url from .env file
 try:
-   llm = ChatGoogleGenerativeAI(model=os.getenv("model") , temperature=0, api_key=os.getenv("api_key"))
+   llm = ChatOpenAI(
+       model=os.getenv("model"),
+       api_key=os.getenv("api_key"),
+       base_url=os.getenv("base_url"),
+       temperature=0,
+   )
    print(f"Language model initialized: {llm.model}")
 except Exception as e:
    print(f"Error initializing language model: {e}")
@@ -49,7 +54,7 @@ coordinator_router_prompt = ChatPromptTemplate.from_messages([
    ONLY output one word: 'booker', 'info', or 'unclear'."""),
    ("user", "{request}")
 ])
-
+  
 if llm:
    coordinator_router_chain = coordinator_router_prompt | llm | StrOutputParser()
 
@@ -61,6 +66,7 @@ branches = {
    "info": RunnablePassthrough.assign(output=lambda x: info_handler(x['request']['request'])),
    "unclear": RunnablePassthrough.assign(output=lambda x: unclear_handler(x['request']['request'])),
 }
+##
 
 ## Create the RunnableBranch. It takes the output of the router chain
 ## and routes the original input ('request') to the corresponding handler.
@@ -87,7 +93,7 @@ def main():
    print("--- Running with a booking request ---")
    request_a = "Book me a flight to London."
    result_a = coordinator_agent.invoke({"request": request_a})
-   print(f"Final Result A: {result_a}")
+   print(f"{result_a}")
 
    print("\n--- Running with an info request ---")
    request_b = "What is the capital of Italy?"
