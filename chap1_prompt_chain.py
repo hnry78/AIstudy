@@ -18,7 +18,7 @@ prompt_extract = ChatPromptTemplate.from_template(
 
 ## --- Prompt 2: Transform to JSON ---
 prompt_transform = ChatPromptTemplate.from_template(
-    "Transform the following specifications into a JSON object with 'cpu', 'memory', and 'storage' as keys:\n\n{specifications}"
+    "Transform the following specifications into a JSON object with needed keys:\n\n{specifications}"
 )
 
 ## --- Build the Chain using LCEL ---
@@ -28,14 +28,14 @@ extraction_chain = prompt_extract | llm | StrOutputParser()
 ## The full chain passes the output of the extraction chain into the 'specifications'
 ## variable for the transformation prompt.
 full_chain = (
-    {"specifications": extraction_chain}
+    extraction_chain
     | prompt_transform
     | llm
     | StrOutputParser()
 )
 
 ## --- Run the Chain ---
-input_text = "The new laptop model features a 3.5 GHz octa-core processor, 16GB of RAM, and a 1TB NVMe SSD."
+input_text = "The workstation laptop model features a 3.5 GHz octa-core processor, 16GB of RAM, and a 1TB NVMe SSD."
 
 ## Execute the chain with the input text dictionary.
 final_result = full_chain.invoke({"text_input": input_text})
