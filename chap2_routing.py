@@ -4,27 +4,12 @@
 ## This code is licensed under the MIT License.
 ## See the LICENSE file in the repository for the full license text.
 
-from langchain_openai import ChatOpenAI
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableBranch
 import os
-from dotenv import load_dotenv
-load_dotenv()
-
-## --- Configuration ---
-## Reads model, api_key, base_url from .env file
-try:
-   llm = ChatOpenAI(
-       model=os.getenv("model"),
-       api_key=os.getenv("api_key"),
-       base_url=os.getenv("base_url"),
-       temperature=0,
-   )
-   print(f"Language model initialized: {llm.model}")
-except Exception as e:
-   print(f"Error initializing language model: {e}")
-   llm = None
+from llm_init import llm
 
 ## --- Define Simulated Sub-Agent Handlers (equivalent to ADK sub_agents) ---
 def booking_handler(request: str) -> str:

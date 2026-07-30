@@ -1,16 +1,7 @@
 import os
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import SystemMessage, HumanMessage
-
-## --- Configuration ---
-## Load environment variables from .env file (for OPENAI_API_KEY)
-load_dotenv()
-
-## Initialize the Chat LLM. We use gpt-4o for better reasoning.
-## A lower temperature is used for more deterministic outputs.
-llm = ChatOpenAI(model=os.getenv("model"), temperature=0.1, base_url=os.getenv("base_url"), api_key=os.getenv("api_key"))
+from llm_init import llm
 
 def run_reflection_loop():
    """

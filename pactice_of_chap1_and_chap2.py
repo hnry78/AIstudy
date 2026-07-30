@@ -1,23 +1,8 @@
 import os
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableBranch
-
-#the initialization of the llm model
-from dotenv import load_dotenv
-load_dotenv()
-try:
-   llm = ChatOpenAI(
-       model=os.getenv("model"),
-       api_key=os.getenv("api_key"),
-       base_url=os.getenv("base_url"),
-       temperature=0,
-   )
-   print(f"Language model initialized: {llm.model}")
-except Exception as e:
-   print(f"Error initializing language model: {e}")
-   llm = None
+from llm_init import llm
 
 #Simulate an online computer store
 

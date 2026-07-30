@@ -1,15 +1,8 @@
 import os
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-## For better security, load environment variables from a .env file
-from dotenv import load_dotenv
-load_dotenv()
-## Make sure your OPENAI_API_KEY is set in the .env file
-
-## Initialize the Language Model (using ChatOpenAI is recommended)
-llm = ChatOpenAI(temperature=0, api_key=os.getenv("api_key"), model=os.getenv("model"), base_url=os.getenv("base_url"))
+from llm_init import llm
 
 ## --- Prompt 1: Extract Information ---
 prompt_extract = ChatPromptTemplate.from_template(

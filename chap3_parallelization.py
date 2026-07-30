@@ -1,20 +1,10 @@
 import os
 import asyncio
 from typing import Optional
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import Runnable, RunnableParallel, RunnablePassthrough
-from dotenv import load_dotenv
-
-## --- Configuration ---
-## Ensure your API key environment variable is set (e.g., OPENAI_API_KEY)
-load_dotenv()
-try:
-   llm: Optional[ChatOpenAI] = ChatOpenAI(model=os.getenv("model"), temperature=0.7, base_url=os.getenv("base_url"), api_key=os.getenv("api_key"))
-except Exception as e:
-   print(f"Error initializing language model: {e}")
-   llm = None
+from llm_init import llm
 
 ## --- Define Independent Chains ---
 ## These three chains represent distinct tasks that can be executed in parallel.
